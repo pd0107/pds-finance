@@ -1,18 +1,34 @@
 import { describe, expect, it } from 'vitest'
 import { criarBancoDemo } from '../../src/demo/bancoDemo'
+import { dadosFicticios } from '../apoio/dadosFicticios'
 
 function memoria() {
   const m = new Map<string, string>()
   return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) }
 }
-const novo = () => criarBancoDemo(memoria(), () => {}, new Date(2026, 11, 7))
+const novo = () => criarBancoDemo(memoria(), { inicial: () => dadosFicticios(new Date(2026, 11, 7)) })
 const tudo = async (b: ReturnType<typeof novo>, t: string) => (await b.from(t).select()).data as Record<string, any>[]
 
 describe('banco da demonstração', () => {
-  it('traz 12 meses de dados fictícios, sem nada no futuro', async () => {
-    const l = await tudo(novo(), 'lancamento')
-    expect(new Set(l.map((x) => x.data.slice(0, 7))).size).toBe(12)
-    expect(l.every((x) => x.data <= '2026-12-07')).toBe(true)
+  it('começa vazio e guarda o que a pessoa cadastrar', async () => {
+    const guarda = memoria()
+    const b = criarBancoDemo(guarda)
+    expect(await tudo(b, 'lancamento')).toEqual([])
+    expect(await tudo(b, 'categoria')).toEqual([])
+    await b.from('categoria').insert({ nome: 'Mercado' })
+    expect((await tudo(criarBancoDemo(guarda), 'categoria')).map((c) => c.nome)).toEqual(['Mercado'])
+  })
+
+  it('só apaga tudo com confirmação; duas abas não se sobrescrevem', async () => {
+    const guarda = memoria()
+    const aba1 = criarBancoDemo(guarda, { confirmarApagar: () => false })
+    const aba2 = criarBancoDemo(guarda)
+    await aba1.from('categoria').insert({ nome: 'Mercado' })
+    await aba2.from('categoria').insert({ nome: 'Lazer' })
+    await aba1.auth.signOut()
+    expect(await tudo(aba1, 'categoria')).toHaveLength(2)
+    await aba2.auth.signOut()
+    expect(await tudo(aba1, 'categoria')).toHaveLength(0)
   })
 
   it('recusa nome repetido, sinal errado e vínculo acima do pagamento', async () => {

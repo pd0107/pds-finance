@@ -36,11 +36,13 @@ export function Layout() {
             <span className="rotulo-curto">{a.curto}</span>
           </NavLink>
         ))}
-        <div className="conta">
-          <button className="secundario botao-pequeno" onClick={sair}>
-            {DEMO ? 'Reiniciar demo' : 'Sair'}
-          </button>
-        </div>
+        {!DEMO && (
+          <div className="conta">
+            <button className="secundario botao-pequeno" onClick={sair}>
+              Sair
+            </button>
+          </div>
+        )}
       </nav>
       <header className="topo-celular">
         <Logo altura={20} />
@@ -48,12 +50,7 @@ export function Layout() {
       </header>
       <main className="conteudo">
         {DEMO && (
-          <p className="faixa-demo">
-            Demonstração com dados fictícios. O que você mudar fica só neste navegador.{' '}
-            <button type="button" className="link link-inline" onClick={sair}>
-              Recomeçar
-            </button>
-          </p>
+          <p className="faixa-demo">Seus dados ficam salvos só neste navegador, sem cadastro nem senha. Faça backup em Ajustes.</p>
         )}
         <Outlet />
       </main>

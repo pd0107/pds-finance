@@ -1,12 +1,9 @@
-// Dados 100% FICTÍCIOS da demonstração, gerados em relação à data de quem visita,
-// para os gráficos sempre mostrarem os últimos 12 meses. Valores em centavos.
-
-export type Linha = Record<string, unknown>
-export type Tabelas = Record<string, Linha[]>
+// Dados 100% FICTÍCIOS para testar o banco da demonstração (12 meses até a data informada).
+import type { Linha, Tabelas } from '../../src/demo/tabelas.ts'
 
 const doisDigitos = (n: number) => String(n).padStart(2, '0')
 
-export function dadosIniciais(hoje: Date): Tabelas {
+export function dadosFicticios(hoje: Date): Tabelas {
   const hojeIso = `${hoje.getFullYear()}-${doisDigitos(hoje.getMonth() + 1)}-${doisDigitos(hoje.getDate())}`
   let contador = 0
   const id = () => `00000000-0000-4000-8000-${String(++contador).padStart(12, '0')}`

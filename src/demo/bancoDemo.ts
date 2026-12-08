@@ -1,16 +1,16 @@
 // Banco de DEMONSTRAÇÃO: substitui o cliente do Supabase no build `--mode demo` (ver vite.config.ts).
-// Tudo fica no navegador de quem visita (localStorage); não há servidor, senha nem dados reais.
+// Tudo fica no navegador de quem visita (localStorage); não há servidor nem senha, e começa vazio.
 // Repete as regras do banco de verdade (supabase/migrations) que o app usa: nomes únicos,
 // checks de lançamento, vínculos de pagamento, exclusões em cascata e a importação atômica.
 
-import { dadosIniciais, type Tabelas, type Linha } from './semente.ts'
+import { tabelasVazias, type Tabelas, type Linha } from './tabelas.ts'
 
 export type ErroDemo = { message: string; code?: string }
 type Resposta = { data: any; error: ErroDemo | null }
 
 type Armazenamento = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
-const CHAVE = 'demo-financas-v1'
+const CHAVE = 'pds-finance-dados-v2'
 
 function falha(message: string, code?: string): never {
   throw { message, code } satisfies ErroDemo
@@ -95,28 +95,28 @@ function inserir(t: Tabelas, tabela: string, dados: Linha): Linha {
   return linha
 }
 
-export function criarBancoDemo(armazenamento: Armazenamento, aoReiniciar: () => void = () => {}, hoje = new Date()) {
-  let tabelas: Tabelas
+type Opcoes = {
+  /** Pergunta antes de apagar tudo; sem confirmação, nada é apagado. */
+  confirmarApagar?: () => boolean
+  aoApagar?: () => void
+  /** Conteúdo para começar (só usado nos testes). */
+  inicial?: () => Tabelas
+}
 
-  const salvar = () => armazenamento.setItem(CHAVE, JSON.stringify(tabelas))
-  const carregar = () => {
-    try {
-      const guardado = armazenamento.getItem(CHAVE)
-      if (guardado) return JSON.parse(guardado) as Tabelas
-    } catch {
-      // armazenamento corrompido ou bloqueado: recomeça com os dados de exemplo
-    }
-    return dadosIniciais(hoje)
+export function criarBancoDemo(armazenamento: Armazenamento, opcoes: Opcoes = {}) {
+  const { confirmarApagar = () => true, aoApagar = () => {}, inicial = tabelasVazias } = opcoes
+
+  // Lê sempre do armazenamento: com duas abas abertas, uma não apaga o que a outra salvou.
+  const ler = (): Tabelas => {
+    const guardado = armazenamento.getItem(CHAVE)
+    return guardado ? (JSON.parse(guardado) as Tabelas) : inicial()
   }
-  tabelas = carregar()
-  salvar()
 
   /** Aplica uma mudança inteira ou nada (como uma transação). */
   function transacao<T>(acao: (t: Tabelas) => T): T {
-    const copia = structuredClone(tabelas)
+    const copia = ler()
     const resultado = acao(copia)
-    tabelas = copia
-    salvar()
+    armazenamento.setItem(CHAVE, JSON.stringify(copia))
     return resultado
   }
 
@@ -182,7 +182,7 @@ export function criarBancoDemo(armazenamento: Armazenamento, aoReiniciar: () => 
     private executar(): Linha[] {
       const passa = (r: Linha) => this.filtros.every((f) => f(r))
       if (this.operacao === 'select') {
-        let linhas = tabelas[this.tabela].filter(passa)
+        let linhas = ler()[this.tabela].filter(passa)
         const ordem = this.ordem
         if (ordem) linhas = [...linhas].sort((a, b) => String(a[ordem]).localeCompare(String(b[ordem]), 'pt-BR'))
         if (this.faixa) linhas = linhas.slice(this.faixa[0], this.faixa[1] + 1)
@@ -245,15 +245,16 @@ export function criarBancoDemo(armazenamento: Armazenamento, aoReiniciar: () => 
       }
     },
 
-    // Sem senha: quem abre a demonstração já está "dentro". "Sair" recomeça com os dados de exemplo.
+    // Sem senha: quem abre o site já está "dentro". "Sair" apaga os dados deste navegador (com confirmação).
     auth: {
       onAuthStateChange(aoMudar: (evento: string, sessao: object | null) => void) {
         queueMicrotask(() => aoMudar('INITIAL_SESSION', {}))
         return { data: { subscription: { unsubscribe() {} } } }
       },
       async signOut() {
+        if (!confirmarApagar()) return { error: null }
         armazenamento.removeItem(CHAVE)
-        aoReiniciar()
+        aoApagar()
         return { error: null }
       },
       async signInWithPassword() {

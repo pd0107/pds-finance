@@ -2,11 +2,11 @@
 
 App de controle financeiro pessoal (PWA instalável), em português e em reais, feito com React, TypeScript, Vite e Supabase.
 
-**Demonstração:** https://pds-finance-demo.vercel.app — sem senha, com dados fictícios que ficam só no seu navegador.
+**Use agora:** https://pds-finance-demo.vercel.app — sem cadastro nem senha. Começa vazio e os dados ficam só no seu navegador.
 
 ```bash
 npm install
-npm run dev:demo   # roda a demonstração no seu computador, sem banco de dados
+npm run dev:demo   # roda essa mesma versão no seu computador, sem banco de dados
 ```
 
 ## O que ele faz

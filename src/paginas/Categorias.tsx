@@ -80,9 +80,9 @@ export function Categorias() {
       <AjustesClassificacao />
       <Backup />
       <Instalacao />
-      <h2 className="titulo-secao espaco-acima">{DEMO ? 'Demonstração' : 'Acesso'}</h2>
+      <h2 className="titulo-secao espaco-acima">{DEMO ? 'Seus dados' : 'Acesso'}</h2>
       <button type="button" className="secundario" onClick={sair}>
-        {DEMO ? 'Voltar aos dados de exemplo' : 'Sair deste aparelho'}
+        {DEMO ? 'Apagar todos os dados' : 'Sair deste aparelho'}
       </button>
     </section>
   )
