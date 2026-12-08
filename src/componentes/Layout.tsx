@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { NavLink, Outlet, useLocation, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth/AuthProvider'
+import { AvisoDemo } from '../demo/AvisoDemo'
 import { DEMO } from '../demo/modo'
 import { Logo } from './Logo'
 import { Icone } from './Visual'
@@ -49,9 +50,7 @@ export function Layout() {
         <span className="marca-nome">PD's finance</span>
       </header>
       <main className="conteudo">
-        {DEMO && (
-          <p className="faixa-demo">Seus dados ficam salvos só neste navegador, sem cadastro nem senha. Faça backup em Ajustes.</p>
-        )}
+        {DEMO && <AvisoDemo apagar={sair} />}
         <Outlet />
       </main>
     </div>

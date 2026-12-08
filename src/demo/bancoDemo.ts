@@ -3,6 +3,7 @@
 // Repete as regras do banco de verdade (supabase/migrations) que o app usa: nomes únicos,
 // checks de lançamento, vínculos de pagamento, exclusões em cascata e a importação atômica.
 
+import { dadosExemplo } from './dadosExemplo.ts'
 import { tabelasVazias, type Tabelas, type Linha } from './tabelas.ts'
 
 export type ErroDemo = { message: string; code?: string }
@@ -11,6 +12,18 @@ type Resposta = { data: any; error: ErroDemo | null }
 type Armazenamento = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
 const CHAVE = 'pds-finance-dados-v2'
+const CHAVE_EXEMPLO = 'pds-finance-exemplo'
+
+export const vendoExemplo = (armazenamento: Armazenamento) => armazenamento.getItem(CHAVE_EXEMPLO) !== null
+
+/** Preenche com o exemplo SÓ se não houver nada salvo: nunca sobrescreve dados de quem usa. */
+export function carregarExemplo(armazenamento: Armazenamento, hoje = new Date()): boolean {
+  const guardado = armazenamento.getItem(CHAVE)
+  if (guardado && Object.values(JSON.parse(guardado) as Tabelas).some((linhas) => linhas.length > 0)) return false
+  armazenamento.setItem(CHAVE, JSON.stringify(dadosExemplo(hoje)))
+  armazenamento.setItem(CHAVE_EXEMPLO, '1')
+  return true
+}
 
 function falha(message: string, code?: string): never {
   throw { message, code } satisfies ErroDemo
@@ -254,6 +267,7 @@ export function criarBancoDemo(armazenamento: Armazenamento, opcoes: Opcoes = {}
       async signOut() {
         if (!confirmarApagar()) return { error: null }
         armazenamento.removeItem(CHAVE)
+        armazenamento.removeItem(CHAVE_EXEMPLO)
         aoApagar()
         return { error: null }
       },

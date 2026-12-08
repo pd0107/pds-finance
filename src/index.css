@@ -843,4 +843,4 @@ a.cartao-investimento:hover { border-color: var(--tinta); }
 .medidor-legenda-ref.no-inicio { transform: none; padding: 0; }
 
 /* Aviso da versão de demonstração */
-.faixa-demo { margin: 0 0 var(--e3); padding: 10px var(--e2); border-radius: var(--raio-card); background: var(--marrom-claro); border: 1px solid var(--marrom-borda); color: var(--berinjela); font-size: 13px; }
+.faixa-demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e1) var(--e2); margin: 0 0 var(--e3); padding: 10px var(--e2); border-radius: var(--raio-card); background: var(--marrom-claro); border: 1px solid var(--marrom-borda); color: var(--berinjela); font-size: 13px; }

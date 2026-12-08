@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { criarBancoDemo } from '../../src/demo/bancoDemo'
-import { dadosFicticios } from '../apoio/dadosFicticios'
+import { carregarExemplo, criarBancoDemo, vendoExemplo } from '../../src/demo/bancoDemo'
+import { dadosExemplo } from '../../src/demo/dadosExemplo'
 
 function memoria() {
   const m = new Map<string, string>()
   return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) }
 }
-const novo = () => criarBancoDemo(memoria(), { inicial: () => dadosFicticios(new Date(2026, 11, 7)) })
+const novo = () => criarBancoDemo(memoria(), { inicial: () => dadosExemplo(new Date(2026, 11, 7)) })
 const tudo = async (b: ReturnType<typeof novo>, t: string) => (await b.from(t).select()).data as Record<string, any>[]
 
 describe('banco da demonstração', () => {
@@ -29,6 +29,19 @@ describe('banco da demonstração', () => {
     expect(await tudo(aba1, 'categoria')).toHaveLength(2)
     await aba2.auth.signOut()
     expect(await tudo(aba1, 'categoria')).toHaveLength(0)
+  })
+
+  it('carrega o exemplo só quando está vazio e some ao apagar', async () => {
+    const guarda = memoria()
+    const b = criarBancoDemo(guarda)
+    expect(carregarExemplo(guarda, new Date(2026, 11, 7))).toBe(true)
+    expect(vendoExemplo(guarda)).toBe(true)
+    expect((await tudo(b, 'lancamento')).length).toBeGreaterThan(100)
+    await b.auth.signOut()
+    expect(vendoExemplo(guarda)).toBe(false)
+    await b.from('categoria').insert({ nome: 'Minha' })
+    expect(carregarExemplo(guarda)).toBe(false)
+    expect((await tudo(b, 'categoria')).map((c) => c.nome)).toEqual(['Minha'])
   })
 
   it('recusa nome repetido, sinal errado e vínculo acima do pagamento', async () => {
