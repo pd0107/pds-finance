@@ -1,0 +1,40 @@
+{
+  "name": "financas",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:demo": "tsc -b && vite build --mode demo",
+    "dev:demo": "vite --mode demo",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "vitest run --passWithNoTests tests/unidade",
+    "test:rls": "vitest run tests/integracao",
+    "db:start": "supabase start",
+    "db:reset": "supabase db reset",
+    "test:amostra": "vitest run tests/unidade/itau.test.ts -t \"amostra real\"",
+    "producao": "vite build && vite preview --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vite-pwa/assets-generator": "^2.0.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "supabase": "^3.5.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

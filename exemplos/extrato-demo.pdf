@@ -1,0 +1,128 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 2003 >>
+stream
+BT /F1 9 Tf 407 795 Td (CLIENTE FICTICIO DE TESTE) Tj ET
+BT /F1 9 Tf 340 780 Td (ag\352ncia: 0000) Tj ET
+BT /F1 9 Tf 491 780 Td (conta: 00000-0) Tj ET
+BT /F1 11 Tf 40 721 Td (Saldo em conta) Tj ET
+BT /F1 11 Tf 40 703 Td (R$ 2.472,70) Tj ET
+BT /F1 20 Tf 40 537 Td (Extrato conta corrente) Tj ET
+BT /F1 11 Tf 40 513 Td (Per\355odo de visualiza\347\343o: 01/12/2026 at\351 07/12/2026) Tj ET
+BT /F1 11 Tf 412 513 Td (Emitido em: 07/12/2026 10:00:00) Tj ET
+BT /F1 20 Tf 40 453 Td (Lan\347amentos futuros) Tj ET
+BT /F1 16 Tf 40 423 Td (Sa\355das futuras) Tj ET
+BT /F1 12 Tf 40 390 Td (Data) Tj ET
+BT /F1 12 Tf 100 390 Td (Lan\347amentos) Tj ET
+BT /F1 12 Tf 256 390 Td (Descri\347\343o) Tj ET
+BT /F1 12 Tf 416 390 Td (Valor \(R$\)) Tj ET
+BT /F1 12 Tf 500 390 Td (Saldo \(R$\)) Tj ET
+BT /F1 11 Tf 40 363 Td (20/11/2026) Tj ET
+BT /F1 12 Tf 436 363 Td (-99,90) Tj ET
+BT /F1 12 Tf 100 363 Td (AGENDAMENTO) Tj ET
+BT /F1 12 Tf 256 363 Td (BOLETO FUTURO EXEMPLO) Tj ET
+BT /F1 20 Tf 40 290 Td (Lan\347amentos) Tj ET
+BT /F1 12 Tf 40 256 Td (Data) Tj ET
+BT /F1 12 Tf 100 256 Td (Lan\347amentos) Tj ET
+BT /F1 12 Tf 256 256 Td (Descri\347\343o) Tj ET
+BT /F1 12 Tf 416 256 Td (Valor \(R$\)) Tj ET
+BT /F1 12 Tf 500 256 Td (Saldo \(R$\)) Tj ET
+BT /F1 11 Tf 40 228 Td (07/12/2026) Tj ET
+BT /F1 12 Tf 515 228 Td (2.472,70) Tj ET
+BT /F1 11 Tf 40 203 Td (07/12/2026) Tj ET
+BT /F1 12 Tf 431 203 Td (-119,90) Tj ET
+BT /F1 12 Tf 100 203 Td (PAGAMENTO DE BOLETO) Tj ET
+BT /F1 12 Tf 256 203 Td (INTERNET EXEMPLO) Tj ET
+BT /F1 11 Tf 40 178 Td (06/12/2026) Tj ET
+BT /F1 12 Tf 515 178 Td (2.592,60) Tj ET
+BT /F1 11 Tf 40 153 Td (06/12/2026) Tj ET
+BT /F1 12 Tf 436 153 Td (-75,00) Tj ET
+BT /F1 12 Tf 100 153 Td (PIX ENVIADO) Tj ET
+BT /F1 12 Tf 256 153 Td (PESSOA DE EXEMPLO) Tj ET
+BT /F1 11 Tf 40 128 Td (05/12/2026) Tj ET
+BT /F1 12 Tf 515 128 Td (2.667,60) Tj ET
+BT /F1 11 Tf 40 103 Td (05/12/2026) Tj ET
+BT /F1 12 Tf 431 103 Td (-200,00) Tj ET
+BT /F1 12 Tf 100 103 Td (SA\315DA) Tj ET
+BT /F1 12 Tf 256 103 Td (APLICACAO COFRINHOS) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 1333 >>
+stream
+BT /F1 12 Tf 40 783 Td (Data) Tj ET
+BT /F1 12 Tf 100 783 Td (Lan\347amentos) Tj ET
+BT /F1 12 Tf 256 783 Td (Descri\347\343o) Tj ET
+BT /F1 12 Tf 416 783 Td (Valor \(R$\)) Tj ET
+BT /F1 12 Tf 500 783 Td (Saldo \(R$\)) Tj ET
+BT /F1 11 Tf 40 756 Td (04/12/2026) Tj ET
+BT /F1 12 Tf 515 756 Td (2.867,60) Tj ET
+BT /F1 11 Tf 40 731 Td (04/12/2026) Tj ET
+BT /F1 12 Tf 436 731 Td (-18,90) Tj ET
+BT /F1 12 Tf 100 731 Td (COMPRA D\311BITO) Tj ET
+BT /F1 12 Tf 256 731 Td (CAFETERIA EXEMPLO) Tj ET
+BT /F1 11 Tf 40 706 Td (03/12/2026) Tj ET
+BT /F1 12 Tf 515 706 Td (2.886,50) Tj ET
+BT /F1 11 Tf 40 681 Td (03/12/2026) Tj ET
+BT /F1 12 Tf 436 681 Td (-63,50) Tj ET
+BT /F1 12 Tf 100 681 Td (COMPRA D\311BITO) Tj ET
+BT /F1 12 Tf 256 681 Td (FEIRA DO BAIRRO) Tj ET
+BT /F1 11 Tf 40 656 Td (02/12/2026) Tj ET
+BT /F1 12 Tf 515 656 Td (2.950,00) Tj ET
+BT /F1 11 Tf 40 631 Td (02/12/2026) Tj ET
+BT /F1 12 Tf 436 631 Td (450,00) Tj ET
+BT /F1 12 Tf 100 631 Td (PIX RECEBIDO) Tj ET
+BT /F1 12 Tf 256 631 Td (CLIENTE EXEMPLO) Tj ET
+BT /F1 11 Tf 40 606 Td (30/11/2026) Tj ET
+BT /F1 12 Tf 515 606 Td (2.500,00) Tj ET
+BT /F1 20 Tf 40 550 Td (Posi\347\343o consolidada) Tj ET
+BT /F1 12 Tf 40 516 Td (Descri\347\343o) Tj ET
+BT /F1 12 Tf 525 516 Td (Valor) Tj ET
+BT /F1 12 Tf 40 488 Td (\(=\) saldo total dispon\355vel) Tj ET
+BT /F1 12 Tf 500 488 Td (R$ 2.472,70) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 251 >>
+stream
+BT /F1 20 Tf 40 786 Td (Limites) Tj ET
+BT /F1 12 Tf 40 695 Td (Saldo) Tj ET
+BT /F1 12 Tf 500 695 Td (R$ 2.472,70) Tj ET
+BT /F1 10 Tf 40 351 Td (Consultas, informa\347\365es e servi\347os transacionais, acesse o site do banco ou ligue 0000 0000.) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000002279 00000 n 
+0000002405 00000 n 
+0000003790 00000 n 
+0000003916 00000 n 
+0000004218 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+4344
+%%EOF
