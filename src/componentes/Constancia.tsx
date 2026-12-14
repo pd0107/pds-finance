@@ -79,7 +79,7 @@ export function Constancia({ dados, mes, hoje }: { dados: Dados; mes: Mes; hoje:
         </p>
         <span className="constancia-ano">{c.ano}</span>
       </div>
-      <p className="constancia-sub">{c.sequencia > 0 ? 'Investindo consecutivamente' : 'Faça um aporte para começar sua sequência'}</p>
+      <p className="constancia-sub">{c.sequencia > 0 ? (c.emAndamento ? 'Investindo consecutivamente' : 'Sua sequência mais recente') : 'Faça um aporte para começar sua sequência'}</p>
 
       <div className="constancia-grade" ref={grade} role="group" aria-label={`Meses de ${c.ano} com aporte`}>
         <span ref={anel} className="constancia-anel" aria-hidden />

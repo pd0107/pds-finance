@@ -885,8 +885,8 @@ a.cartao-investimento:hover { border-color: var(--tinta); }
 }
 .constancia-mes:hover { background: rgb(243 241 237 / 0.12); }
 .constancia-mes:active { transform: scale(0.94); }
-.constancia-mes.na-sequencia { background: linear-gradient(180deg, var(--marrom-claro), var(--marrom-claro-base)); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--marrom-borda); }
-.constancia-mes.investiu { background: rgb(226 213 202 / 0.16); color: var(--marrom-claro); }
+/* Todo mês com aporte tem o mesmo tom de marrom, em qualquer estado (hover, toque, foco). */
+.constancia-mes.na-sequencia, .constancia-mes.investiu, .constancia-mes.na-sequencia:hover, .constancia-mes.investiu:hover { background: #4a3f3f; color: var(--marrom-claro); }
 .constancia-mes.futuro { opacity: 0.55; }
 .constancia-ponto { width: 16px; height: 16px; border-radius: 50%; background: rgb(243 241 237 / 0.22); }
 .constancia-mes.futuro .constancia-ponto { background: transparent; box-shadow: inset 0 0 0 1.5px rgb(243 241 237 / 0.22); }

@@ -16,8 +16,10 @@ export type MesDeConstancia = {
 }
 
 export type Constancia = {
-  /** Meses seguidos investindo, contados até `mes` (ou até o mês anterior, se o mês de hoje ainda não teve aporte). */
+  /** Meses seguidos da sequência mais recente (até `mes`). */
+  /** A sequência segue em andamento (o último aporte é do mês atual ou do anterior). */
   sequencia: number
+  emAndamento: boolean
   /** Próxima meta e quantos meses faltam. Nula depois da maior meta. */
   proxima: { meta: number; faltam: number } | null
   /** Os 12 meses do ano de `mes`. */
@@ -40,11 +42,15 @@ export function constanciaDeInvestimento(dados: Dados, mes: Mes, hoje: string, d
   const investiu = (m: Mes) => (porMes.get(m) ?? 0) > 0 && !desmarcados.has(m)
 
   const mesHoje = mesDe(hoje)
-  // A sequência é contada até o mês escolhido, sem passar de hoje.
-  const fim = mes > mesHoje ? mesHoje : mes
-  const inicio = investiu(fim) || fim !== mesHoje ? fim : somarMeses(fim, -1)
+  // Conta a sequência mais recente: termina no último mês com aporte até o mês escolhido (sem passar de hoje).
+  // Se esse mês não for o atual, a sequência já terminou, e continua aparecendo para mostrar o que você conseguiu.
+  let fim = mes > mesHoje ? mesHoje : mes
+  if (!investiu(fim) && fim === mesHoje) fim = somarMeses(fim, -1)
+  const todos = [...porMes.keys()].filter((m) => investiu(m) && m <= fim).sort()
+  const ultimo = todos[todos.length - 1]
+  const inicio = ultimo ?? fim
   let sequencia = 0
-  while (investiu(somarMeses(inicio, -sequencia))) sequencia++
+  while (ultimo && investiu(somarMeses(inicio, -sequencia))) sequencia++
 
   const ano = Number(mes.slice(0, 4))
   const meses: MesDeConstancia[] = Array.from({ length: 12 }, (_, i) => {
@@ -54,5 +60,6 @@ export function constanciaDeInvestimento(dados: Dados, mes: Mes, hoje: string, d
   })
 
   const meta = METAS_CONSTANCIA.find((x) => x > sequencia)
-  return { sequencia, proxima: meta ? { meta, faltam: meta - sequencia } : null, ano, meses }
+  const emAndamento = sequencia > 0 && inicio >= somarMeses(mesHoje, -1) && inicio >= somarMeses(fim, -1)
+  return { sequencia, emAndamento, proxima: meta ? { meta, faltam: meta - sequencia } : null, ano, meses }
 }

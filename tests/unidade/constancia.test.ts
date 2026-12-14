@@ -29,8 +29,11 @@ describe('constanciaDeInvestimento', () => {
     expect(constanciaDeInvestimento(com(jan_abr), '2026-05', '2026-05-03').sequencia).toBe(4)
   })
 
-  it('um mês passado sem aporte zera', () => {
-    expect(constanciaDeInvestimento(com(jan_abr), '2026-05', '2026-06-03').sequencia).toBe(0)
+  it('depois de parar, mostra a sequência mais recente como encerrada', () => {
+    const c = constanciaDeInvestimento(com(jan_abr), '2026-12', '2026-12-03')
+    expect(c.sequencia).toBe(4)
+    expect(c.emAndamento).toBe(false)
+    expect(constanciaDeInvestimento(com(jan_abr), '2026-04', '2026-04-20').emAndamento).toBe(true)
   })
 
   it('retirada não conta e a sequência atravessa o ano', () => {
