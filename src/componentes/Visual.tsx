@@ -138,7 +138,7 @@ export function GraficoColunas(props: {
 }
 
 /** Ícones da navegação: traço fino, mesmo peso visual. */
-export function Icone({ nome }: { nome: 'inicio' | 'gastos' | 'importar' | 'investir' | 'cartoes' | 'ajustes' }) {
+export function Icone({ nome }: { nome: 'inicio' | 'gastos' | 'importar' | 'investir' | 'ajustes' }) {
   const caminhos: Record<typeof nome, ReactNode> = {
     inicio: (
       <>
@@ -156,12 +156,6 @@ export function Icone({ nome }: { nome: 'inicio' | 'gastos' | 'importar' | 'inve
       </>
     ),
     investir: <path d="M4 19.5h16M6 16l4-5 3 3 5-7M14.5 7H18v3.5" />,
-    cartoes: (
-      <>
-        <rect x="3" y="5.5" width="18" height="13" rx="1.5" />
-        <path d="M3 10h18M6.5 15h4" />
-      </>
-    ),
     ajustes: (
       <>
         <path d="M4 7h10M18 7h2M4 17h2M10 17h10" />

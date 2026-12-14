@@ -91,7 +91,6 @@ export function Lancamentos() {
 
 function Lista(props: { dados: Dados; mes: string; filtros: Filtros; setFiltros: (f: Filtros) => void; abrir: (a: Aberto) => void }) {
   const { dados, mes, filtros, setFiltros, abrir } = props
-  const [params] = useSearchParams()
   const todos = itensDoMes(dados, mes, hojeLocal())
   const visiveis = filtrar(todos, filtros)
   const t = totais(visiveis)
@@ -106,12 +105,6 @@ function Lista(props: { dados: Dados; mes: string; filtros: Filtros; setFiltros:
   const formas = [...new Set(todos.map((i) => i.forma))]
   const porDia = new Map<string, ItemDoDia[]>()
   for (const i of visiveis) porDia.set(i.data, [...(porDia.get(i.data) ?? []), i])
-  const linkFatura = (id: string) => {
-    const p = new URLSearchParams(params)
-    p.delete('aba')
-    p.set('id', id)
-    return `/cartoes/fatura?${p}`
-  }
 
   return (
     <>
@@ -185,10 +178,6 @@ function Lista(props: { dados: Dados; mes: string; filtros: Filtros; setFiltros:
                       <button type="button" className="linha-item" onClick={() => abrir({ tipo: 'lancamento', lancamento: i.lancamento })}>
                         {conteudo}
                       </button>
-                    ) : i.faturaId ? (
-                      <Link className="linha-item" to={linkFatura(i.faturaId)}>
-                        {conteudo}
-                      </Link>
                     ) : rec ? (
                       <button type="button" className="linha-item" onClick={() => abrir({ tipo: 'vincular', recorrencia: rec })}>
                         {conteudo}

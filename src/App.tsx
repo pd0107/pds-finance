@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './auth/AuthProvider'
 import { supabaseConfigurado } from './lib/supabase'
 import { Login } from './paginas/Login'
@@ -6,8 +6,6 @@ import { Categorias } from './paginas/Categorias'
 import { VisaoGeral } from './paginas/VisaoGeral'
 import { Lancamentos } from './paginas/Lancamentos'
 import { DetalheTotal } from './paginas/DetalheTotal'
-import { Cartoes } from './paginas/Cartoes'
-import { Fatura } from './paginas/Fatura'
 import { Importar } from './paginas/Importar'
 import { Investimentos } from './paginas/Investimentos'
 import { InvestimentoDetalhe } from './paginas/InvestimentoDetalhe'
@@ -28,8 +26,8 @@ function Portao() {
           <Route path="importar" element={<Importar />} />
           <Route path="investimentos" element={<Investimentos />} />
           <Route path="investimentos/categoria" element={<InvestimentoDetalhe />} />
-          <Route path="cartoes" element={<Cartoes />} />
-          <Route path="cartoes/fatura" element={<Fatura />} />
+          {/* A tela de cartões foi retirada: endereços antigos voltam para o início. */}
+          <Route path="cartoes/*" element={<Navigate to="/" replace />} />
           <Route path="ajustes" element={<Categorias />} />
           <Route path="*" element={<EmBreve titulo="Página não encontrada" etapa="—" />} />
         </Route>

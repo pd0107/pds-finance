@@ -57,10 +57,6 @@ export function DetalheTotal() {
                       <button type="button" className="linha-item" onClick={() => setEditando(l)}>
                         {conteudo}
                       </button>
-                    ) : i.faturaId ? (
-                      <Link className="linha-item" to={`/cartoes/fatura?${new URLSearchParams({ ...(params.get('mes') ? { mes: params.get('mes')! } : {}), id: i.faturaId })}`}>
-                        {conteudo}
-                      </Link>
                     ) : (
                       <div className="linha-item">{conteudo}</div>
                     )}

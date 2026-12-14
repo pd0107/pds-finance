@@ -34,7 +34,6 @@ export function VisaoGeral() {
   const [periodo, setPeriodo] = useState('6m')
   const [params] = useSearchParams()
   const sufixoMes = params.get('mes') ? `?mes=${params.get('mes')}` : ''
-  const linkCartoes = `/cartoes${sufixoMes}`
 
   if (erro) return <p className="erro" role="alert">{erro}</p>
   if (!dados) return <p className="sutil">Carregando…</p>
@@ -76,10 +75,10 @@ export function VisaoGeral() {
             <dt>Aportes em investimentos</dt>
             <dd className="valor">{formatarReais(r.aportesCentavos)}</dd>
           </Link>
-          <Link to={linkCartoes}>
+          <div>
             <dt>A pagar nos cartões</dt>
             <dd className="valor">{formatarReais(r.aPagarCentavos)}</dd>
-          </Link>
+          </div>
           <Link to={linkDetalhe('gastos')}>
             <dt>Itens no total</dt>
             <dd className="valor">{r.porCategoria.reduce((a, f) => a + f.origens.length, 0)}</dd>
@@ -87,7 +86,7 @@ export function VisaoGeral() {
         </dl>
       </section>
 
-      <Pendencias r={r} semFatura={pagamentosDisponiveis(dados)} linkDetalhe={linkDetalhe} linkCartoes={linkCartoes} />
+      <Pendencias r={r} semFatura={pagamentosDisponiveis(dados)} linkDetalhe={linkDetalhe} />
 
       <Secao id="titulo-evolucao" etiqueta="Comparação mensal" titulo="Evolução dos gastos">
         <MedidorGastos dados={dados} mes={mes} hoje={hoje} />
@@ -155,13 +154,7 @@ function VariacaoDoTotal({ c }: { c: Comparacao }) {
 function Distribuicao({ r, dados, linkDetalhe }: { r: ResumoDoMes; dados: Dados; linkDetalhe: (v: string) => string }) {
   const [aberta, setAberta] = useState<string | null>(null)
   const [editando, setEditando] = useState<Lancamento | null>(null)
-  const [params] = useSearchParams()
   const maior = Math.max(...r.porCategoria.map((f) => Math.abs(f.valorCentavos)), 1)
-  const linkFatura = (id: string) => {
-    const p = new URLSearchParams(params)
-    p.set('id', id)
-    return `/cartoes/fatura?${p}`
-  }
 
   return (
     <>
@@ -211,10 +204,6 @@ function Distribuicao({ r, dados, linkDetalhe }: { r: ResumoDoMes; dados: Dados;
                                 <button type="button" className="link-tabela" onClick={() => setEditando(l)}>
                                   {i.titulo}
                                 </button>
-                              ) : i.faturaId ? (
-                                <Link className="link-tabela" to={linkFatura(i.faturaId)}>
-                                  {i.titulo}
-                                </Link>
                               ) : (
                                 i.titulo
                               )}
@@ -255,9 +244,8 @@ function Pendencias(props: {
   r: ResumoDoMes
   semFatura: { pendenteCentavos: number }[]
   linkDetalhe: (v: string) => string
-  linkCartoes: string
 }) {
-  const { r, semFatura, linkDetalhe, linkCartoes } = props
+  const { r, semFatura, linkDetalhe } = props
   const aClassificar = r.porCategoria.find((f) => f.chave === A_CLASSIFICAR)
   const totalSemFatura = semFatura.reduce((a, p) => a + p.pendenteCentavos, 0)
   if (!aClassificar && !semFatura.length) return null
@@ -269,9 +257,7 @@ function Pendencias(props: {
           <li>
             <Losangos cheios={[0, 1, 2]} />
             <span>
-              <Link to={linkCartoes}>
-                {semFatura.length} {semFatura.length === 1 ? 'pagamento de cartão' : 'pagamentos de cartão'} sem fatura (<span className="valor">{formatarReais(totalSemFatura)}</span>)
-              </Link>
+              {semFatura.length} {semFatura.length === 1 ? 'pagamento de cartão' : 'pagamentos de cartão'} sem fatura (<span className="valor">{formatarReais(totalSemFatura)}</span>)
               <span className="ajuda"> · fora dos gastos até você dizer qual fatura pagou</span>
             </span>
           </li>

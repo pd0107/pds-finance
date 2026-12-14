@@ -11,7 +11,6 @@ export const abas = [
   { para: '/lancamentos', rotulo: 'Gastos do dia a dia', curto: 'Gastos', icone: 'gastos' },
   { para: '/importar', rotulo: 'Importar extrato', curto: 'Importar', icone: 'importar' },
   { para: '/investimentos', rotulo: 'Investimentos', curto: 'Investir', icone: 'investir' },
-  { para: '/cartoes', rotulo: 'Faturas de cartão', curto: 'Cartões', icone: 'cartoes' },
   { para: '/ajustes', rotulo: 'Ajustes', curto: 'Ajustes', icone: 'ajustes' },
 ] as const
 
