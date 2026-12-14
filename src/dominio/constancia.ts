@@ -28,16 +28,16 @@ export type Constancia = {
 /**
  * Constância de investimento: quantos meses seguidos tiveram pelo menos um aporte.
  * Só conta "aporte" (retirada, transferência e gastos não entram). Dados parciais não quebram a conta:
- * o mês de hoje, enquanto não tiver aporte, apenas não soma — a sequência anterior continua valendo.
+ * `desmarcados` são meses que a pessoa marcou à mão como "não investi". O mês de hoje, enquanto não tiver aporte, apenas não soma — a sequência anterior continua valendo.
  */
-export function constanciaDeInvestimento(dados: Dados, mes: Mes, hoje: string): Constancia {
+export function constanciaDeInvestimento(dados: Dados, mes: Mes, hoje: string, desmarcados: ReadonlySet<Mes> = new Set()): Constancia {
   const porMes = new Map<Mes, number>()
   for (const l of dados.lancamentos) {
     if (l.tipo !== 'aporte') continue
     const m = mesDe(l.data)
     porMes.set(m, (porMes.get(m) ?? 0) - l.valorCentavos)
   }
-  const investiu = (m: Mes) => (porMes.get(m) ?? 0) > 0
+  const investiu = (m: Mes) => (porMes.get(m) ?? 0) > 0 && !desmarcados.has(m)
 
   const mesHoje = mesDe(hoje)
   // A sequência é contada até o mês escolhido, sem passar de hoje.
@@ -50,7 +50,7 @@ export function constanciaDeInvestimento(dados: Dados, mes: Mes, hoje: string): 
   const meses: MesDeConstancia[] = Array.from({ length: 12 }, (_, i) => {
     const m = `${ano}-${String(i + 1).padStart(2, '0')}`
     const dentro = sequencia > 0 && m <= inicio && m > somarMeses(inicio, -sequencia)
-    return { mes: m, investiu: investiu(m), naSequencia: dentro, futuro: m > mesHoje, aportesCentavos: porMes.get(m) ?? 0 }
+    return { mes: m, investiu: investiu(m), naSequencia: dentro, futuro: m > mesHoje, aportesCentavos: desmarcados.has(m) ? 0 : (porMes.get(m) ?? 0) }
   })
 
   const meta = METAS_CONSTANCIA.find((x) => x > sequencia)

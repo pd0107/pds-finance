@@ -3,6 +3,7 @@ import type { Dados, Mes } from '../dominio/tipos'
 import { constanciaDeInvestimento } from '../dominio/constancia'
 import { formatarReais, nomeDoMes } from '../dominio/dinheiro'
 
+const CHAVE = 'pds-constancia-desmarcados'
 const ABREV = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
 
 function Chama() {
@@ -38,7 +39,14 @@ function useContagem(alvo: number) {
 }
 
 export function Constancia({ dados, mes, hoje }: { dados: Dados; mes: Mes; hoje: string }) {
-  const c = constanciaDeInvestimento(dados, mes, hoje)
+  const [desmarcados, setDesmarcados] = useState<Set<Mes>>(() => {
+    try {
+      return new Set<Mes>(JSON.parse(localStorage.getItem(CHAVE) ?? '[]'))
+    } catch {
+      return new Set<Mes>()
+    }
+  })
+  const c = constanciaDeInvestimento(dados, mes, hoje, desmarcados)
   const exibido = useContagem(c.sequencia)
   const grade = useRef<HTMLDivElement>(null)
   const anel = useRef<HTMLSpanElement>(null)
@@ -86,7 +94,17 @@ export function Constancia({ dados, mes, hoje }: { dados: Dados; mes: Mes; hoje:
               style={{ ['--i' as string]: i }}
               aria-pressed={escolhido === m.mes}
               aria-label={`${nomeDoMes(m.mes)}: ${m.investiu ? `aportou ${formatarReais(m.aportesCentavos)}` : m.futuro ? 'ainda não chegou' : 'sem aporte'}`}
-              onClick={() => setEscolhido(escolhido === m.mes ? null : m.mes)}
+              onClick={() => {
+                setEscolhido(m.mes)
+                // Tocar num mês com aporte troca o check pelo círculo ("não investi"); tocar de novo desfaz.
+                const tinhaAporte = dados.lancamentos.some((l) => l.tipo === 'aporte' && l.data.startsWith(m.mes))
+                if (!tinhaAporte || m.futuro) return
+                const novo = new Set(desmarcados)
+                if (novo.has(m.mes)) novo.delete(m.mes)
+                else novo.add(m.mes)
+                setDesmarcados(novo)
+                localStorage.setItem(CHAVE, JSON.stringify([...novo]))
+              }}
             >
               {m.investiu ? (
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -104,10 +122,10 @@ export function Constancia({ dados, mes, hoje }: { dados: Dados; mes: Mes; hoje:
       <p className="constancia-rodape" aria-live="polite">
         {doEscolhido
           ? doEscolhido.investiu
-            ? `${nomeDoMes(doEscolhido.mes)}: ${formatarReais(doEscolhido.aportesCentavos)} aportados.`
+            ? `${nomeDoMes(doEscolhido.mes)}: ${formatarReais(doEscolhido.aportesCentavos)} aportados. Toque de novo para marcar como "não investi".`
             : doEscolhido.futuro
               ? `${nomeDoMes(doEscolhido.mes)}: ainda não chegou.`
-              : `${nomeDoMes(doEscolhido.mes)}: nenhum aporte.`
+              : desmarcados.has(doEscolhido.mes) ? `${nomeDoMes(doEscolhido.mes)}: marcado como "não investi". Toque de novo para desfazer.` : `${nomeDoMes(doEscolhido.mes)}: nenhum aporte.`
           : c.proxima
             ? `Próxima conquista: ${c.proxima.meta} ${c.proxima.meta === 1 ? 'mês' : 'meses'} consecutivos.`
             : 'Você passou de todas as metas. Continue assim.'}

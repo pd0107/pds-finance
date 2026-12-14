@@ -912,3 +912,8 @@ a.cartao-investimento:hover { border-color: var(--tinta); }
   .constancia-chama-caixa.acesa { animation: none; }
   .constancia-anel.animada { transition: none; }
 }
+
+/* Meses sem aporte: tom de branco (em vez do marrom da sequência). */
+.constancia-mes.vazio { background: var(--pergaminho); color: var(--apagado); }
+.constancia-mes.vazio:hover { background: var(--branco); }
+.constancia-mes.vazio .constancia-ponto { background: var(--cinza); }
