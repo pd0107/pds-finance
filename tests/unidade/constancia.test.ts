@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest'
+import { constanciaDeInvestimento } from '../../src/dominio/constancia'
+import type { Dados, Lancamento } from '../../src/dominio/tipos'
+
+let n = 0
+const lanc = (data: string, valor: number, tipo: Lancamento['tipo'] = 'aporte'): Lancamento => ({
+  id: `l${n++}`, data, descricaoOriginal: `X ${n}`, valorCentavos: tipo === 'aporte' ? -valor * 100 : valor * 100, tipo, categoriaId: null,
+})
+const com = (lancamentos: Lancamento[]) =>
+  ({ categorias: [], categoriasInvestimento: [], cartoes: [], importacoes: [], lancamentos, faturas: [], compras: [], recorrencias: [], favorecidos: [] }) as unknown as Dados
+
+describe('constanciaDeInvestimento', () => {
+  const jan_abr = [lanc('2026-01-10', 100), lanc('2026-02-05', 50), lanc('2026-03-20', 10), lanc('2026-04-02', 80)]
+
+  it('conta meses seguidos com aporte', () => {
+    const c = constanciaDeInvestimento(com(jan_abr), '2026-04', '2026-04-20')
+    expect(c.sequencia).toBe(4)
+    expect(c.proxima).toEqual({ meta: 6, faltam: 2 })
+    expect(c.meses.filter((m) => m.naSequencia).map((m) => m.mes)).toEqual(['2026-01', '2026-02', '2026-03', '2026-04'])
+    expect(c.meses[4].futuro).toBe(true)
+  })
+
+  it('um mês sem aporte quebra a sequência', () => {
+    const c = constanciaDeInvestimento(com([...jan_abr.slice(0, 2), lanc('2026-04-02', 80)]), '2026-04', '2026-04-20')
+    expect(c.sequencia).toBe(1)
+  })
+
+  it('o mês de hoje sem aporte ainda não quebra', () => {
+    expect(constanciaDeInvestimento(com(jan_abr), '2026-05', '2026-05-03').sequencia).toBe(4)
+  })
+
+  it('um mês passado sem aporte zera', () => {
+    expect(constanciaDeInvestimento(com(jan_abr), '2026-05', '2026-06-03').sequencia).toBe(0)
+  })
+
+  it('retirada não conta e a sequência atravessa o ano', () => {
+    const c = constanciaDeInvestimento(com([lanc('2025-12-01', 10), lanc('2026-01-01', 10), lanc('2026-02-01', 500, 'retirada')]), '2026-01', '2026-02-10')
+    expect(c.sequencia).toBe(2)
+    expect(c.meses[0].naSequencia).toBe(true)
+  })
+
+  it('sem aportes', () => {
+    const c = constanciaDeInvestimento(com([]), '2026-04', '2026-04-20')
+    expect(c.sequencia).toBe(0)
+    expect(c.proxima).toEqual({ meta: 1, faltam: 1 })
+  })
+})

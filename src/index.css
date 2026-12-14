@@ -844,3 +844,71 @@ a.cartao-investimento:hover { border-color: var(--tinta); }
 
 /* Aviso da versão de demonstração */
 .faixa-demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e1) var(--e2); margin: 0 0 var(--e3); padding: 10px var(--e2); border-radius: var(--raio-card); background: var(--marrom-claro); border: 1px solid var(--marrom-borda); color: var(--berinjela); font-size: 13px; }
+
+/* ---------- Constância financeira (aba Investimentos) ---------- */
+.constancia {
+  background: var(--berinjela);
+  color: var(--sobre-escuro);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-card);
+  padding: var(--e3);
+}
+.constancia-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--e2); }
+.constancia-numero { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.constancia-ano { font-size: 13px; color: var(--sobre-escuro-sutil); border: 1px solid var(--linha-escura); border-radius: 100px; padding: 4px 12px; }
+.constancia-sub { margin: 6px 0 var(--e3); color: var(--sobre-escuro-sutil); font-size: 15px; }
+.constancia-chama-caixa { display: inline-flex; color: var(--sobre-escuro-sutil); opacity: 0.5; transition: color 0.4s ease, opacity 0.4s ease, transform 0.5s cubic-bezier(0.3, 1.5, 0.4, 1); }
+.constancia-chama-caixa.acesa { color: var(--marrom-claro); opacity: 1; animation: chama 2.6s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes chama { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.1) rotate(-3deg); } }
+
+.constancia-grade { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.constancia-mes {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  min-height: 76px;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 14px;
+  background: rgb(243 241 237 / 0.07);
+  color: var(--sobre-escuro-sutil);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  animation: constancia-entra 0.5s cubic-bezier(0.3, 1.3, 0.4, 1) both;
+  animation-delay: calc(var(--i) * 35ms);
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.4, 1), background-color 0.25s ease, color 0.25s ease;
+}
+.constancia-mes:hover { background: rgb(243 241 237 / 0.12); }
+.constancia-mes:active { transform: scale(0.94); }
+.constancia-mes.na-sequencia { background: linear-gradient(180deg, var(--marrom-claro), var(--marrom-claro-base)); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--marrom-borda); }
+.constancia-mes.investiu { background: rgb(226 213 202 / 0.16); color: var(--marrom-claro); }
+.constancia-mes.futuro { opacity: 0.55; }
+.constancia-ponto { width: 16px; height: 16px; border-radius: 50%; background: rgb(243 241 237 / 0.22); }
+.constancia-mes.futuro .constancia-ponto { background: transparent; box-shadow: inset 0 0 0 1.5px rgb(243 241 237 / 0.22); }
+@keyframes constancia-entra { from { opacity: 0; transform: translateY(8px) scale(0.92); } to { opacity: 1; transform: none; } }
+
+.constancia-anel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  border-radius: 14px;
+  box-shadow: 0 0 0 2px var(--sobre-escuro);
+  pointer-events: none;
+  z-index: 1;
+}
+.constancia-anel.animada {
+  transition: transform 0.42s cubic-bezier(0.3, 1.2, 0.4, 1), width 0.3s ease, height 0.3s ease, opacity 0.2s ease;
+}
+.constancia-rodape { margin: var(--e3) 0 0; font-size: 15px; color: var(--sobre-escuro); min-height: 1.4em; }
+@media (min-width: 700px) { .constancia-mes { min-height: 84px; } }
+@media (prefers-reduced-motion: reduce) {
+  .constancia-mes { animation: none; transition: none; }
+  .constancia-chama-caixa.acesa { animation: none; }
+  .constancia-anel.animada { transition: none; }
+}

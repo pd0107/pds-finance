@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Painel } from '../componentes/Painel'
 import { RodapeFormulario, useEnvio } from '../componentes/Envio'
 import { SeletorMes, useMes } from '../componentes/SeletorMes'
+import { Constancia } from '../componentes/Constancia'
 import { GraficoColunas, Losangos, Secao } from '../componentes/Visual'
 import { useDados } from '../dados/DadosProvider'
 import { arquivarCategoriaInvestimento, atualizarCategoriaInvestimento, criarCategoriaInvestimento } from '../dados/repositorio'
@@ -63,6 +64,10 @@ export function Investimentos() {
           <span className="indicador-sub">Voltaram para a conta</span>
         </div>
       </div>
+
+      <Secao id="titulo-constancia" etiqueta="Hábito" titulo="Constância financeira">
+        <Constancia dados={dados} mes={mes} hoje={hojeLocal()} />
+      </Secao>
 
       <Secao id="titulo-aportes" etiqueta="Mês a mês" titulo="Aportes por mês">
         <GraficoColunas
