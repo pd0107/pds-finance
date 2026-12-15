@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Dados, Mes } from '../dominio/tipos'
 import { constanciaDeInvestimento, fraseDeIncentivo } from '../dominio/constancia'
-import { formatarReais, nomeDoMes } from '../dominio/dinheiro'
+import { nomeDoMes } from '../dominio/dinheiro'
 
 const CHAVE = 'pds-constancia-desmarcados'
 const ABREV = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
@@ -53,7 +53,6 @@ export function Constancia({ dados, mes, hoje }: { dados: Dados; mes: Mes; hoje:
   const grade = useRef<HTMLDivElement>(null)
   const anel = useRef<HTMLSpanElement>(null)
   const [escolhido, setEscolhido] = useState<Mes | null>(null)
-  const doEscolhido = c.meses.find((m) => m.mes === escolhido)
 
   // O anel de seleção desliza até o mês tocado, como a pílula do menu.
   useLayoutEffect(() => {
@@ -120,13 +119,7 @@ export function Constancia({ dados, mes, hoje }: { dados: Dados; mes: Mes; hoje:
       </div>
 
       <p className="constancia-rodape" aria-live="polite">
-        {doEscolhido
-          ? doEscolhido.futuro
-            ? `${nomeDoMes(doEscolhido.mes)}: ainda não chegou.`
-            : `${nomeDoMes(doEscolhido.mes)}: ${doEscolhido.investiu ? 'investi' : 'não investi'}${
-                doEscolhido.manual ? ' (marcado por você)' : doEscolhido.investiu ? ` · ${formatarReais(doEscolhido.aportesCentavos)} aportados` : ''
-              }. Toque para trocar.`
-          : `${fraseDeIncentivo(c.sequencia, c.emAndamento)}${c.proxima ? ` Próxima conquista: ${c.proxima.meta} ${c.proxima.meta === 1 ? 'mês' : 'meses'} consecutivos.` : ''}`}
+        {`${fraseDeIncentivo(c.sequencia, c.emAndamento)}${c.proxima ? ` Próxima conquista: ${c.proxima.meta} ${c.proxima.meta === 1 ? 'mês' : 'meses'} consecutivos.` : ''}`}
       </p>
     </div>
   )
