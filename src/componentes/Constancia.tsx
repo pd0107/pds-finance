@@ -39,14 +39,16 @@ function useContagem(alvo: number) {
 }
 
 export function Constancia({ dados, mes, hoje }: { dados: Dados; mes: Mes; hoje: string }) {
-  const [desmarcados, setDesmarcados] = useState<Set<Mes>>(() => {
+  const [manuais, setManuais] = useState<Map<Mes, boolean>>(() => {
     try {
-      return new Set<Mes>(JSON.parse(localStorage.getItem(CHAVE) ?? '[]'))
+      const guardado = JSON.parse(localStorage.getItem(CHAVE) ?? '{}')
+      // Formato antigo: lista de meses desmarcados.
+      return new Map<Mes, boolean>(Array.isArray(guardado) ? guardado.map((m: Mes) => [m, false]) : Object.entries(guardado))
     } catch {
-      return new Set<Mes>()
+      return new Map<Mes, boolean>()
     }
   })
-  const c = constanciaDeInvestimento(dados, mes, hoje, desmarcados)
+  const c = constanciaDeInvestimento(dados, mes, hoje, manuais)
   const exibido = useContagem(c.sequencia)
   const grade = useRef<HTMLDivElement>(null)
   const anel = useRef<HTMLSpanElement>(null)
@@ -93,17 +95,15 @@ export function Constancia({ dados, mes, hoje }: { dados: Dados; mes: Mes; hoje:
               className={`constancia-mes ${estado}`}
               style={{ ['--i' as string]: i }}
               aria-pressed={escolhido === m.mes}
-              aria-label={`${nomeDoMes(m.mes)}: ${m.investiu ? `aportou ${formatarReais(m.aportesCentavos)}` : m.futuro ? 'ainda não chegou' : 'sem aporte'}`}
+              aria-label={`${nomeDoMes(m.mes)}: ${m.investiu ? 'investiu' : m.futuro ? 'ainda não chegou' : 'não investiu'}`}
               onClick={() => {
                 setEscolhido(m.mes)
-                // Tocar num mês com aporte troca o check pelo círculo ("não investi"); tocar de novo desfaz.
-                const tinhaAporte = dados.lancamentos.some((l) => l.tipo === 'aporte' && l.data.startsWith(m.mes))
-                if (!tinhaAporte || m.futuro) return
-                const novo = new Set(desmarcados)
-                if (novo.has(m.mes)) novo.delete(m.mes)
-                else novo.add(m.mes)
-                setDesmarcados(novo)
-                localStorage.setItem(CHAVE, JSON.stringify([...novo]))
+                if (m.futuro) return
+                // Tocar troca o check pelo círculo (e vice-versa). Vale mais que os lançamentos e fica salvo neste aparelho.
+                const novo = new Map(manuais)
+                novo.set(m.mes, !m.investiu)
+                setManuais(novo)
+                localStorage.setItem(CHAVE, JSON.stringify(Object.fromEntries(novo)))
               }}
             >
               {m.investiu ? (
@@ -121,11 +121,11 @@ export function Constancia({ dados, mes, hoje }: { dados: Dados; mes: Mes; hoje:
 
       <p className="constancia-rodape" aria-live="polite">
         {doEscolhido
-          ? doEscolhido.investiu
-            ? `${nomeDoMes(doEscolhido.mes)}: ${formatarReais(doEscolhido.aportesCentavos)} aportados. Toque de novo para marcar como "não investi".`
-            : doEscolhido.futuro
-              ? `${nomeDoMes(doEscolhido.mes)}: ainda não chegou.`
-              : desmarcados.has(doEscolhido.mes) ? `${nomeDoMes(doEscolhido.mes)}: marcado como "não investi". Toque de novo para desfazer.` : `${nomeDoMes(doEscolhido.mes)}: nenhum aporte.`
+          ? doEscolhido.futuro
+            ? `${nomeDoMes(doEscolhido.mes)}: ainda não chegou.`
+            : `${nomeDoMes(doEscolhido.mes)}: ${doEscolhido.investiu ? 'investi' : 'não investi'}${
+                doEscolhido.manual ? ' (marcado por você)' : doEscolhido.investiu ? ` · ${formatarReais(doEscolhido.aportesCentavos)} aportados` : ''
+              }. Toque para trocar.`
           : c.proxima
             ? `Próxima conquista: ${c.proxima.meta} ${c.proxima.meta === 1 ? 'mês' : 'meses'} consecutivos.`
             : 'Você passou de todas as metas. Continue assim.'}

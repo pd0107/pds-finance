@@ -13,6 +13,8 @@ export type MesDeConstancia = {
   /** Ainda não chegou. */
   futuro: boolean
   aportesCentavos: number
+  /** Marcado à mão (vale mais que os lançamentos). */
+  manual: boolean
 }
 
 export type Constancia = {
@@ -30,23 +32,23 @@ export type Constancia = {
 /**
  * Constância de investimento: quantos meses seguidos tiveram pelo menos um aporte.
  * Só conta "aporte" (retirada, transferência e gastos não entram). Dados parciais não quebram a conta:
- * `desmarcados` são meses que a pessoa marcou à mão como "não investi". O mês de hoje, enquanto não tiver aporte, apenas não soma — a sequência anterior continua valendo.
+ * `manuais` são meses que a pessoa marcou à mão (true = investi, false = não investi) e valem mais que os lançamentos. O mês de hoje, enquanto não tiver aporte, apenas não soma — a sequência anterior continua valendo.
  */
-export function constanciaDeInvestimento(dados: Dados, mes: Mes, hoje: string, desmarcados: ReadonlySet<Mes> = new Set()): Constancia {
+export function constanciaDeInvestimento(dados: Dados, mes: Mes, hoje: string, manuais: ReadonlyMap<Mes, boolean> = new Map()): Constancia {
   const porMes = new Map<Mes, number>()
   for (const l of dados.lancamentos) {
     if (l.tipo !== 'aporte') continue
     const m = mesDe(l.data)
     porMes.set(m, (porMes.get(m) ?? 0) - l.valorCentavos)
   }
-  const investiu = (m: Mes) => (porMes.get(m) ?? 0) > 0 && !desmarcados.has(m)
+  const investiu = (m: Mes) => manuais.get(m) ?? (porMes.get(m) ?? 0) > 0
 
   const mesHoje = mesDe(hoje)
   // Conta a sequência mais recente: termina no último mês com aporte até o mês escolhido (sem passar de hoje).
   // Se esse mês não for o atual, a sequência já terminou, e continua aparecendo para mostrar o que você conseguiu.
   let fim = mes > mesHoje ? mesHoje : mes
   if (!investiu(fim) && fim === mesHoje) fim = somarMeses(fim, -1)
-  const todos = [...porMes.keys()].filter((m) => investiu(m) && m <= fim).sort()
+  const todos = [...new Set([...porMes.keys(), ...manuais.keys()])].filter((m) => investiu(m) && m <= fim).sort()
   const ultimo = todos[todos.length - 1]
   const inicio = ultimo ?? fim
   let sequencia = 0
@@ -56,7 +58,7 @@ export function constanciaDeInvestimento(dados: Dados, mes: Mes, hoje: string, d
   const meses: MesDeConstancia[] = Array.from({ length: 12 }, (_, i) => {
     const m = `${ano}-${String(i + 1).padStart(2, '0')}`
     const dentro = sequencia > 0 && m <= inicio && m > somarMeses(inicio, -sequencia)
-    return { mes: m, investiu: investiu(m), naSequencia: dentro, futuro: m > mesHoje, aportesCentavos: desmarcados.has(m) ? 0 : (porMes.get(m) ?? 0) }
+    return { mes: m, investiu: investiu(m), naSequencia: dentro, futuro: m > mesHoje, aportesCentavos: porMes.get(m) ?? 0, manual: manuais.has(m) }
   })
 
   const meta = METAS_CONSTANCIA.find((x) => x > sequencia)

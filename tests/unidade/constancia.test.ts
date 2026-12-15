@@ -47,4 +47,12 @@ describe('constanciaDeInvestimento', () => {
     expect(c.sequencia).toBe(0)
     expect(c.proxima).toEqual({ meta: 1, faltam: 1 })
   })
+
+  it('marcação manual vale mais que os lançamentos', () => {
+    const manuais = new Map([['2026-02', false], ['2026-05', true]])
+    const c = constanciaDeInvestimento(com(jan_abr), '2026-05', '2026-05-20', manuais)
+    expect(c.sequencia).toBe(3) // mar, abr, mai
+    expect(c.meses[4].manual).toBe(true)
+    expect(constanciaDeInvestimento(com([]), '2026-03', '2026-12-01', new Map([['2026-01', true], ['2026-02', true], ['2026-03', true]])).sequencia).toBe(3)
+  })
 })
