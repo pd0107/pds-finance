@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { constanciaDeInvestimento } from '../../src/dominio/constancia'
+import { constanciaDeInvestimento, fraseDeIncentivo } from '../../src/dominio/constancia'
 import type { Dados, Lancamento } from '../../src/dominio/tipos'
 
 let n = 0
@@ -54,5 +54,11 @@ describe('constanciaDeInvestimento', () => {
     expect(c.sequencia).toBe(3) // mar, abr, mai
     expect(c.meses[4].manual).toBe(true)
     expect(constanciaDeInvestimento(com([]), '2026-03', '2026-12-01', new Map([['2026-01', true], ['2026-02', true], ['2026-03', true]])).sequencia).toBe(3)
+  })
+
+  it('tem frase de incentivo para cada fase', () => {
+    const frases = [0, 1, 2, 4, 8, 14, 30, 40].map((n) => fraseDeIncentivo(n, true))
+    expect(new Set(frases).size).toBe(8)
+    expect(fraseDeIncentivo(5, false)).toContain('5 meses')
   })
 })

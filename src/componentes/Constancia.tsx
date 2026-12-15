@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Dados, Mes } from '../dominio/tipos'
-import { constanciaDeInvestimento } from '../dominio/constancia'
+import { constanciaDeInvestimento, fraseDeIncentivo } from '../dominio/constancia'
 import { formatarReais, nomeDoMes } from '../dominio/dinheiro'
 
 const CHAVE = 'pds-constancia-desmarcados'
@@ -126,9 +126,7 @@ export function Constancia({ dados, mes, hoje }: { dados: Dados; mes: Mes; hoje:
             : `${nomeDoMes(doEscolhido.mes)}: ${doEscolhido.investiu ? 'investi' : 'não investi'}${
                 doEscolhido.manual ? ' (marcado por você)' : doEscolhido.investiu ? ` · ${formatarReais(doEscolhido.aportesCentavos)} aportados` : ''
               }. Toque para trocar.`
-          : c.proxima
-            ? `Próxima conquista: ${c.proxima.meta} ${c.proxima.meta === 1 ? 'mês' : 'meses'} consecutivos.`
-            : 'Você passou de todas as metas. Continue assim.'}
+          : `${fraseDeIncentivo(c.sequencia, c.emAndamento)}${c.proxima ? ` Próxima conquista: ${c.proxima.meta} ${c.proxima.meta === 1 ? 'mês' : 'meses'} consecutivos.` : ''}`}
       </p>
     </div>
   )

@@ -65,3 +65,16 @@ export function constanciaDeInvestimento(dados: Dados, mes: Mes, hoje: string, m
   const emAndamento = sequencia > 0 && inicio >= somarMeses(mesHoje, -1) && inicio >= somarMeses(fim, -1)
   return { sequencia, emAndamento, proxima: meta ? { meta, faltam: meta - sequencia } : null, ano, meses }
 }
+
+/** Frase de incentivo conforme a sequência. */
+export function fraseDeIncentivo(sequencia: number, emAndamento: boolean): string {
+  if (sequencia === 0) return 'Todo grande patrimônio começa com um primeiro aporte. Que tal começar este mês?'
+  if (!emAndamento) return `Você chegou a ${sequencia} ${sequencia === 1 ? 'mês' : 'meses'} seguidos. Um novo aporte retoma a sequência, e você já sabe que consegue.`
+  if (sequencia === 1) return 'Primeiro passo dado! Repetir no mês que vem é o que forma o hábito.'
+  if (sequencia === 2) return 'Dois meses seguidos: o hábito está nascendo. Não quebre a corrente.'
+  if (sequencia < 6) return 'Constância vale mais que valor. Cada aporte, por menor que seja, conta.'
+  if (sequencia < 12) return 'Meio ano de disciplina! Você já investe no automático, e o seu eu do futuro agradece.'
+  if (sequencia < 24) return 'Um ano inteiro investindo. Isso é hábito de quem constrói patrimônio de verdade.'
+  if (sequencia < 36) return 'Mais de um ano de constância. O tempo está trabalhando a seu favor.'
+  return 'Constância de elite: anos de aportes em sequência. Que orgulho de ver essa disciplina.'
+}
